@@ -1,5 +1,5 @@
 // ======================================
-// OYA CRYPTO - PAYMENT SYSTEM
+// CRYPTO INVESTMENT - PAYMENT SYSTEM
 // ======================================
 
 const SUPABASE_URL =
