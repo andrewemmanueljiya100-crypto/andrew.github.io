@@ -1,102 +1,400 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoInvest | Account Access</title>
-    <link rel="stylesheet" href="Emmanuel2.css">
-</head>
-<body>
-    <header>
-        <h2>Crypto<span>Invest</span></h2>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#plans">Investment Plans</a>
-            <a href="#transactions">Transactions</a>
-        </nav>
-    </header>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>OYA CRYPTO | Account Access</title>
 
-    <main>
-        <section id="home" class="hero">
-            <h1>Welcome to CryptoInvest</h1>
-            <p>Explore cryptocurrency markets and manage your digital asset portfolio.</p>
-            <button type="button" onclick="showLogin()">Log In</button>
-            <button type="button" class="secondary" onclick="showRegister()">Create Account</button>
-        </section>
+<link rel="stylesheet" href="Emmanuel2.css">
 
-        <section id="login" class="card hidden">
-            <h2>Log In</h2>
-            <form id="loginForm">
-                <label for="loginEmail">Email Address</label>
-                <input id="loginEmail" type="email" autocomplete="email" required>
-                <label for="loginPassword">Password</label>
-                <input id="loginPassword" type="password" autocomplete="current-password" required>
-                <button id="loginButton" type="submit">Log In</button>
-            </form>
-            <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
-            <p>Don't have an account? <a href="#" id="showRegisterLink">Register</a></p>
-        </section>
+</head><body><header>
+    <h2>OYA CRYPTO</h2><nav>
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#plans">Investment Plans</a>
+    <a href="#transactions">Transactions</a>
+    <a href="payment.html">Investment Deposit</a>
+</nav>
 
-        <section id="register" class="card hidden">
-            <h2>Create Account</h2>
-            <form id="registerForm">
-                <label for="fullName">Full Name</label>
-                <input id="fullName" type="text" autocomplete="name" required>
-                <label for="registerEmail">Email Address</label>
-                <input id="registerEmail" type="email" autocomplete="email" required>
-                <label for="registerPassword">Password (at least 8 characters)</label>
-                <input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required>
-                <button id="registerButton" type="submit">Register</button>
-            </form>
-            <p>Already registered? <a href="#" id="showLoginLink">Log In</a></p>
-        </section>
+</header><main><!-- HOME -->
+<section id="home" class="hero">
+    <h1>Welcome to OYA CRYPTO</h1>
 
-        <section id="forgotPassword" class="card hidden">
-            <h2>Reset Your Password</h2>
-            <p>Enter your registered email address.</p>
-            <form id="forgotPasswordForm">
-                <label for="resetEmail">Email Address</label>
-                <input id="resetEmail" type="email" autocomplete="email" required>
-                <button id="sendResetButton" type="submit">Send Reset Link</button>
-            </form>
-            <p><a href="#" id="backToLoginFromForgot">Back to Log In</a></p>
-        </section>
+    <p>
+        Welcome to our cryptocurrency investment platform.
+        Create an account to access your dashboard.
+    </p>
 
-        <section id="updatePassword" class="card hidden">
-            <h2>Choose a New Password</h2>
-            <form id="updatePasswordForm">
-                <label for="newPassword">New Password</label>
-                <input id="newPassword" type="password" minlength="8" required>
-                <label for="confirmPassword">Confirm New Password</label>
-                <input id="confirmPassword" type="password" minlength="8" required>
-                <button id="updatePasswordButton" type="submit">Update Password</button>
-            </form>
-        </section>
+    <button type="button" onclick="showLogin()">Log In</button>
 
-        <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+    <button type="button" class="secondary"
+        onclick="showRegister()">Create Account</button>
+</section>
 
-        <section id="dashboard" class="card">
-            <h2>Dashboard Preview</h2>
-            <p>Demo portfolio balance</p>
-                    </section>
+<!-- LOGIN -->
+<section id="login" class="card hidden">
+    <h2>Log In</h2>
 
-        <section id="plans" class="card">
-            <h2>Explore Investment Options</h2>
-            <p>Learn about digital assets, market risks, and different investment approaches.</p>
-        </section>
+    <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email"
+            autocomplete="email" required>
 
-        <section id="transactions" class="card">
-            <h2>Transactions</h2>
-            <p>No demo transactions to display.</p>
-        </section>
-    </main>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password"
+            autocomplete="current-password" required>
 
-    <footer>
-        <p>&copy; 2026 CryptoInvest. Cryptocurrency investments involve risk.</p>
-    </footer>
+        <button id="loginButton" type="submit">Log In</button>
+    </form>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="jiya.js"></script>
-</body>
+    <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
+
+    <p>Don't have an account?
+        <a href="#" id="showRegisterLink">Register</a>
+    </p>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register" class="card hidden">
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text"
+            autocomplete="name" required>
+
+        <label for="country">Your Country</label>
+        <input id="country" type="text"
+            placeholder="Enter your country"
+            autocomplete="country-name" required>
+
+        <label for="registerEmail">Email Address</label>
+        <input id="registerEmail" type="email"
+            autocomplete="email" required>
+
+        <label for="registerPassword">
+            Password (at least 8 characters)
+        </label>
+        <input id="registerPassword" type="password"
+            minlength="8" autocomplete="new-password" required>
+
+        <button id="registerButton" type="submit">Register</button>
+    </form>
+
+    <p>Already registered?
+        <a href="#" id="showLoginLink">Log In</a>
+    </p>
+</section>
+
+<!-- FORGOT PASSWORD -->
+<section id="forgotPassword" class="card hidden">
+    <h2>Reset Your Password</h2>
+
+    <p>Enter your registered email address to receive a reset link.</p>
+
+    <form id="forgotPasswordForm">
+        <label for="resetEmail">Email Address</label>
+        <input id="resetEmail" type="email" required>
+
+        <button id="sendResetButton" type="submit">
+            Send Reset Link
+        </button>
+    </form>
+
+    <p><a href="#" id="backToLoginFromForgot">Back to Log In</a></p>
+</section>
+
+<!-- UPDATE PASSWORD -->
+<section id="updatePassword" class="card hidden">
+    <h2>Choose a New Password</h2>
+
+    <form id="updatePasswordForm">
+        <label for="newPassword">New Password</label>
+        <input id="newPassword" type="password"
+            minlength="8" required>
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input id="confirmPassword" type="password"
+            minlength="8" required>
+
+        <button id="updatePasswordButton" type="submit">
+            Update Password
+        </button>
+    </form>
+</section>
+
+<p id="authMessage" class="message"
+    role="status" aria-live="polite"></p>
+
+<!-- USER DASHBOARD -->
+<section id="dashboard" class="card" style="display:none;">
+
+    <h2>OYA CRYPTO Dashboard</h2>
+
+    <h3>Account Information</h3>
+
+    <p>Name: <span id="userName">Loading...</span></p>
+    <p>Email: <span id="userEmail">Loading...</span></p>
+
+    <!-- ACCOUNT BALANCES -->
+    <div class="card">
+        <h3>My Account Balances</h3>
+
+        <p>USD Balance:</p>
+        <h2>$<span id="usdBalance">0.00</span></h2>
+
+        <p>NGN Balance:</p>
+        <h2>₦<span id="ngnBalance">0.00</span></h2>
+
+        <p id="balanceMessage" class="message"></p>
+    </div>
+
+    <!-- INVESTMENT DEPOSIT -->
+    <div class="card">
+        <h3>Investment Deposit</h3>
+
+        <p>
+            Use our payment page to submit your investment
+            deposit request.
+        </p>
+
+        <a href="payment.html" class="deposit-link">
+            <button type="button">Make Investment Deposit</button>
+        </a>
+    </div>
+
+    <!-- DEPOSIT REQUESTS -->
+    <div class="card">
+        <h3>My Deposit Requests</h3>
+        <div id="myDepositsList"></div>
+    </div>
+
+    <!-- WITHDRAWAL -->
+    <div class="card">
+        <h3>Request Withdrawal</h3>
+
+        <p>
+            Withdrawal requests are subject to administrator
+            review and payment verification.
+        </p>
+
+        <form id="withdrawalForm">
+            <label for="withdrawalAmount">Withdrawal Amount</label>
+            <input id="withdrawalAmount" type="number"
+                min="0.01" step="0.01" required>
+
+            <label for="withdrawalCurrency">Currency</label>
+            <select id="withdrawalCurrency" required>
+                <option value="USD">USD</option>
+                <option value="NGN">NGN</option>
+            </select>
+
+            <button id="withdrawalButton" type="submit">
+                Request Withdrawal
+            </button>
+        </form>
+
+        <p id="withdrawalMessage" class="message"></p>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="card">
+        <h3>My Transaction History</h3>
+
+        <button type="button" id="refreshTransactionsButton">
+            Refresh Transactions
+        </button>
+
+        <div id="transactionsList"></div>
+    </div>
+
+    <!-- CUSTOMER SUPPORT -->
+    <div class="card">
+        <h3>Customer Support</h3>
+
+        <p>Send a message or attach an image to contact our support team.</p>
+
+        <div id="supportMessages"
+            style="height:250px; overflow-y:auto; border:1px solid #ccc; padding:10px;">
+            Your support messages will appear here.
+        </div>
+
+        <form id="supportForm">
+            <label for="supportText">Your Message</label>
+            <textarea id="supportText"
+                placeholder="Type your message..."></textarea>
+
+            <label for="supportImage">Attach Image (Optional)</label>
+            <input id="supportImage" type="file"
+                accept="image/jpeg,image/png,image/webp">
+
+            <button id="supportButton" type="submit">
+                Send Message
+            </button>
+        </form>
+
+        <p id="supportMessage" class="message"></p>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="card" style="display:none;">
+
+        <h2>Administrator Dashboard</h2>
+
+        <h3>Pending Registrations</h3>
+
+        <button type="button" id="refreshPendingUsersButton">
+            Refresh Users
+        </button>
+
+        <p id="adminMessage" class="message"></p>
+        <div id="pendingUsersList"></div>
+
+        <hr>
+
+        <!-- ADMIN CREDIT -->
+        <h3>Fund User Account</h3>
+
+        <form id="adminCreditForm">
+            <label for="adminUserId">User ID</label>
+            <input id="adminUserId" type="text" required>
+
+            <label for="creditAmount">Amount</label>
+            <input id="creditAmount" type="number"
+                min="0.01" step="0.01" required>
+
+            <label for="creditCurrency">Currency</label>
+            <select id="creditCurrency" required>
+                <option value="USD">USD</option>
+                <option value="NGN">NGN</option>
+            </select>
+
+            <label for="creditDescription">Description</label>
+            <input id="creditDescription" type="text" required>
+
+            <label for="creditReference">Payment Reference</label>
+            <input id="creditReference" type="text">
+
+            <button id="adminCreditButton" type="submit">
+                Credit User Account
+            </button>
+        </form>
+
+        <p id="creditMessage" class="message"></p>
+
+        <hr>
+
+        <!-- ADMIN DEBIT -->
+        <h3>Debit User Account</h3>
+
+        <form id="adminDebitForm">
+            <label for="debitUserId">User ID</label>
+            <input id="debitUserId" type="text" required>
+
+            <label for="debitAmount">Amount</label>
+            <input id="debitAmount" type="number"
+                min="0.01" step="0.01" required>
+
+            <label for="debitCurrency">Currency</label>
+            <select id="debitCurrency" required>
+                <option value="USD">USD</option>
+                <option value="NGN">NGN</option>
+            </select>
+
+            <label for="debitType">Debit Type</label>
+            <select id="debitType" required>
+                <option value="normal_debit">Normal Debit</option>
+                <option value="service_fee">Service Fee</option>
+                <option value="maintenance_fee">Maintenance Fee</option>
+            </select>
+
+            <label for="debitDescription">Description</label>
+            <input id="debitDescription" type="text" required>
+
+            <button id="adminDebitButton" type="submit">
+                Debit User Account
+            </button>
+        </form>
+
+        <p id="debitMessage" class="message"></p>
+
+        <hr>
+
+        <!-- ADMIN DEPOSIT REVIEW -->
+        <h3>Deposit Requests</h3>
+
+        <button type="button" id="refreshDepositsButton">
+            Refresh Deposits
+        </button>
+
+        <div id="adminDepositsList"></div>
+
+        <hr>
+
+        <!-- ADMIN WITHDRAWALS -->
+        <h3>Withdrawal Requests</h3>
+
+        <button type="button" id="refreshPendingWithdrawalsButton">
+            Refresh Withdrawals
+        </button>
+
+        <div id="pendingWithdrawalsList"></div>
+
+        <p id="withdrawalAdminMessage" class="message"></p>
+
+        <hr>
+
+        <!-- ADMIN SUPPORT -->
+        <h3>Customer Support Messages</h3>
+
+        <div id="adminConversations"></div>
+
+        <div id="adminChatMessages"
+            style="height:250px; overflow-y:auto; border:1px solid #ccc; padding:10px;">
+            Select a customer conversation.
+        </div>
+
+        <form id="adminReplyForm">
+            <label for="adminReplyText">Reply to Customer</label>
+            <textarea id="adminReplyText"
+                placeholder="Type your reply..."></textarea>
+
+            <label for="adminReplyImage">Attach Image (Optional)</label>
+            <input id="adminReplyImage" type="file"
+                accept="image/jpeg,image/png,image/webp">
+
+            <button type="submit">Send Reply</button>
+        </form>
+
+        <p id="adminReplyMessage" class="message"></p>
+
+    </div>
+
+    <button type="button" onclick="logoutUser()">Logout</button>
+
+</section>
+
+<!-- INVESTMENT PLANS -->
+<section id="plans" class="card">
+    <h2>Investment Plans</h2>
+
+    <p>
+        Explore investment information and understand
+        the risks involved before investing.
+    </p>
+
+    <p>Investment returns are not guaranteed.</p>
+</section>
+
+<!-- PUBLIC TRANSACTIONS -->
+<section id="transactions" class="card">
+    <h2>Transactions</h2>
+
+    <p>Log in to view your personal transaction history.</p>
+</section>
+
+</main><footer>
+    <p>
+        &copy; 2026 OYA CRYPTO.
+        Cryptocurrency investments involve risk.
+    </p>
+</footer><!-- SUPABASE LIBRARY --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><!-- EXISTING PROJECT JAVASCRIPT --><script src="jiya.js"></script></body>
 </html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OYA CRYPTO | Investment Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #07111f;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #101f32;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00d9a5;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #34465d;
+            border-radius: 8px;
+            background: #07111f;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            background: #00d9a5;
+            color: #07111f;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .payment-box {
+            background: #172a40;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #00d9a5;
+            text-decoration: none;
+        }
+
+        .notice {
+            color: #ffc76b;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>OYA CRYPTO</h2>
+
+    <p class="subtitle">Investment Payment Portal</p>
+
+    <div id="loginStatus" class="payment-box">
+        Checking your account...
+    </div>
+
+    <form id="paymentForm">
+
+        <label for="fullName">Full Name</label>
+        <input
+            type="text"
+            id="fullName"
+            placeholder="Your full name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Your email"
+            readonly
+            required
+        >
+
+        <label for="investmentAmount">Investment Amount</label>
+        <input
+            type="number"
+            id="investmentAmount"
+            placeholder="Enter amount"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <label for="currency">Currency</label>
+        <select id="currency" required>
+            <option value="">Select currency</option>
+            <option value="NGN">Nigerian Naira (NGN)</option>
+            <option value="GBP">British Pound (GBP)</option>
+            <option value="USD">US Dollar (USD)</option>
+        </select>
+
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" required>
+            <option value="">Select payment method</option>
+            <option value="Nigerian Bank Transfer">
+                Nigerian Bank Transfer
+            </option>
+            <option value="UK Bank Transfer">
+                UK Bank Transfer
+            </option>
+            <option value="USDT TRC20">USDT TRC20</option>
+            <option value="USDT ERC20">USDT ERC20</option>
+            <option value="Bitcoin">Bitcoin</option>
+            <option value="Ethereum">Ethereum</option>
+        </select>
+
+        <button type="submit" id="paymentButton">
+            Submit Payment Request
+        </button>
+
+    </form>
+
+    <div id="paymentMessage" class="message"></div>
+
+    <div class="payment-box">
+        <strong>Important:</strong>
+        <p>
+            Your payment request will remain pending until it has
+            been independently verified.
+        </p>
+    </div>
+
+    <p class="notice">
+        Do not send money or cryptocurrency to an unverified account
+        or wallet address. Investment payments must only be accepted
+        after the necessary legal and payment-provider approvals.
+    </p>
+
+    <a href="index.html" class="back">Back to Dashboard</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="payment.js"></script>
+
+</body>
+</html>
